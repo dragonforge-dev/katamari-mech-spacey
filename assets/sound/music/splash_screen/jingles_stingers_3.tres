@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Album" load_steps=2 format=3 uid="uid://07yt2gw111x3"]
+
+[ext_resource type="Script" uid="uid://b4o4ygvaj344p" path="res://addons/dragonforge_sound/resources/album.gd" id="1_obw0i"]
+
+[resource]
+script = ExtResource("1_obw0i")
+name = "Jingles and Stingers Vol. 3"
+artist = "Ovani Sound"
+metadata/_custom_type_script = "uid://b4o4ygvaj344p"

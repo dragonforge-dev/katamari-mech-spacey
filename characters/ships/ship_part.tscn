@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjl03df4wxd1a"]
+
+[ext_resource type="Script" uid="uid://ket1awcbnbgq" path="res://characters/player/ship_parts/ship_part.gd" id="1_h1jmu"]
+[ext_resource type="Script" uid="uid://c6g4isue5jq0t" path="res://characters/ships/drag_and_drop.gd" id="2_llkld"]
+
+[node name="ShipPart" type="Sprite2D"]
+script = ExtResource("1_h1jmu")
+metadata/_custom_type_script = "uid://ket1awcbnbgq"
+
+[node name="DragAndDrop" type="Area2D" parent="."]
+script = ExtResource("2_llkld")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

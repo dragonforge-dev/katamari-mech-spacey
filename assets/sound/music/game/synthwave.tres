@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Song" load_steps=5 format=3 uid="uid://cg3b2xk1ut3x4"]
+
+[ext_resource type="Script" uid="uid://b4o4ygvaj344p" path="res://addons/dragonforge_sound/resources/album.gd" id="1_6smlm"]
+[ext_resource type="Script" uid="uid://crtp3aqhoaixr" path="res://addons/dragonforge_sound/resources/song.gd" id="2_4ssv3"]
+[ext_resource type="AudioStream" uid="uid://b7ifvymqnge1c" path="res://assets/sound/music/game/synthwave_type_remixed.ogg" id="3_51wxn"]
+
+[sub_resource type="Resource" id="Resource_pb8y7"]
+script = ExtResource("1_6smlm")
+name = "Synthwavetype"
+artist = "glitchart"
+link = "https://opengameart.org/content/synthwavetype"
+metadata/_custom_type_script = "uid://b4o4ygvaj344p"
+
+[resource]
+script = ExtResource("2_4ssv3")
+song = ExtResource("3_51wxn")
+title = "synthwave type remixed (G_P vs Vitalezzz vs TricksnTraps)"
+album = SubResource("Resource_pb8y7")
+metadata/_custom_type_script = "uid://crtp3aqhoaixr"

@@ -1,0 +1,340 @@
+[gd_scene load_steps=39 format=3 uid="uid://doapw6i6m81ki"]
+
+[ext_resource type="Script" uid="uid://bxmpa8rb2p8sn" path="res://characters/player/player.gd" id="1_c6leb"]
+[ext_resource type="Texture2D" uid="uid://risuwdak0h8y" path="res://assets/textures/ship_parts/guns/gun02.png" id="2_c6leb"]
+[ext_resource type="Texture2D" uid="uid://dyqp3id6bl2es" path="res://assets/textures/ship_parts/engines/engine3.png" id="2_dirf7"]
+[ext_resource type="Texture2D" uid="uid://xkoesq3bengi" path="res://assets/textures/ship_parts/wings/red/wingRed_4.png" id="3_dirf7"]
+[ext_resource type="Script" uid="uid://dlhempb1cngrj" path="res://characters/player/ship_parts/attitude_thrusters.gd" id="3_idpv6"]
+[ext_resource type="Texture2D" uid="uid://dia7vv11om058" path="res://assets/textures/effects/fire03.png" id="4_3t07l"]
+[ext_resource type="Script" uid="uid://bbw0ltx7q81c5" path="res://characters/player/ship_parts/collision_sprite_2d.gd" id="4_dirf7"]
+[ext_resource type="Texture2D" uid="uid://ce3tmgog5l7jc" path="res://assets/textures/effects/fire01.png" id="4_gqopd"]
+[ext_resource type="Texture2D" uid="uid://blhomic81kp54" path="res://assets/textures/ship_parts/engines/engine1.png" id="4_idpv6"]
+[ext_resource type="Texture2D" uid="uid://mcwmxsh2y1el" path="res://assets/textures/effects/fire04.png" id="5_icpky"]
+[ext_resource type="Texture2D" uid="uid://phjhck6feetj" path="res://assets/textures/effects/fire06.png" id="5_on558"]
+[ext_resource type="Texture2D" uid="uid://cjm5f86p1y2wf" path="res://assets/textures/effects/fire05.png" id="6_58jvb"]
+[ext_resource type="Texture2D" uid="uid://vf67jr6fwx5r" path="res://assets/textures/effects/fire07.png" id="6_gqopd"]
+[ext_resource type="Texture2D" uid="uid://qn26hxq8g8li" path="res://assets/textures/ship_parts/cockpits/red/cockpitRed_2.png" id="7_dirf7"]
+[ext_resource type="AudioStream" uid="uid://p5xefv4nvymk" path="res://assets/sound/sfx/attitude_thrusters/thrusterFire_000.ogg" id="7_on558"]
+[ext_resource type="Script" uid="uid://b0exga2ad3try" path="res://characters/player/weapons/laser_gun.gd" id="9_fpo3a"]
+[ext_resource type="AudioStream" uid="uid://6di6mjekni6g" path="res://assets/sound/sfx/lasers/laserSmall_001.ogg" id="10_5mkjs"]
+[ext_resource type="Texture2D" uid="uid://bq3xd68u0rxs1" path="res://assets/textures/ship_parts/guns/gun00.png" id="10_kyfeq"]
+[ext_resource type="PackedScene" uid="uid://i04oibb7srfk" path="res://characters/player/weapons/laser.tscn" id="10_yybc7"]
+[ext_resource type="Script" uid="uid://op2hfvs8qw7b" path="res://characters/player/ship_parts/engine.gd" id="11_gqopd"]
+[ext_resource type="Script" uid="uid://b7jym4sm7f332" path="res://characters/player/weapons/missile_launcher.gd" id="13_yybc7"]
+[ext_resource type="PackedScene" uid="uid://dwga0splhj70t" path="res://characters/player/weapons/missile.tscn" id="14_w53g3"]
+[ext_resource type="Texture2D" uid="uid://bmcs7bc6cp1q0" path="res://assets/textures/projectiles/missiles/spaceMissiles_015.png" id="15_6pj1p"]
+[ext_resource type="AudioStream" uid="uid://bx76kmydxr4sl" path="res://assets/sound/sfx/engines/spaceEngineLarge_002.ogg" id="15_aqrcq"]
+[ext_resource type="AudioStream" uid="uid://cxjpdhad78hmn" path="res://assets/sound/sfx/missiles/Click Glitch 002.wav" id="15_e0pgg"]
+[ext_resource type="Theme" uid="uid://c06l0edomhf5b" path="res://assets/resources/themes/player_ui.theme" id="23_lv4bx"]
+[ext_resource type="Texture2D" uid="uid://qgonxoy42i5" path="res://assets/textures/ui/glassPanel_cornerTR.png" id="24_jgd8i"]
+[ext_resource type="Script" uid="uid://civ77hyno365r" path="res://characters/player/hud/missile_hud.gd" id="25_7b6hw"]
+[ext_resource type="AudioStream" uid="uid://dbqdxpjhgg0ey" path="res://assets/sound/sfx/missiles/Ship Interactions 002.wav" id="26_4cx7u"]
+[ext_resource type="Script" uid="uid://hea0mgexvw0l" path="res://characters/player/hud/terminal.gd" id="29_6pj1p"]
+[ext_resource type="Texture2D" uid="uid://bxvrc4q5ki05x" path="res://assets/textures/ui/glassPanel_cornerBR.png" id="31_8v65i"]
+[ext_resource type="Script" path="res://characters/player/hud/shield_hud.gd" id="32_jepfe"]
+[ext_resource type="Texture2D" uid="uid://d0u3ff5f86h2m" path="res://assets/textures/ui/hud/square_shadow.png" id="33_iopkm"]
+[ext_resource type="AudioStream" uid="uid://wmhwdjry4sa2" path="res://assets/sound/sfx/shields/Power Charge B.wav" id="34_pagxt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_icpky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3t07l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_on558")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gqopd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_on558")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_58jvb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gqopd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_58jvb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_icpky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_icpky")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 24.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7b6hw"]
+texture = ExtResource("24_jgd8i")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2qgir"]
+texture = ExtResource("31_8v65i")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_c6leb")
+
+[node name="Right AttitudeThruster" type="Sprite2D" parent="."]
+position = Vector2(38, 24.5)
+rotation = 2.045139
+texture = ExtResource("2_dirf7")
+script = ExtResource("3_idpv6")
+metadata/_custom_type_script = "uid://dlhempb1cngrj"
+
+[node name="RightJet" type="AnimatedSprite2D" parent="Right AttitudeThruster"]
+position = Vector2(-23.476181, -20.54553)
+rotation = 2.3275065
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="LeftJet" type="AnimatedSprite2D" parent="Right AttitudeThruster"]
+position = Vector2(23.04572, -19.70139)
+rotation = 3.9858975
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="Thruster Sound" type="AudioStreamPlayer2D" parent="Right AttitudeThruster"]
+stream = ExtResource("7_on558")
+autoplay = true
+max_distance = 500.0
+
+[node name="Left AttitudeThruster" type="Sprite2D" parent="."]
+position = Vector2(-38, 23.5)
+rotation = -2.0455258
+texture = ExtResource("2_dirf7")
+script = ExtResource("3_idpv6")
+metadata/_custom_type_script = "uid://dlhempb1cngrj"
+
+[node name="RightJet" type="AnimatedSprite2D" parent="Left AttitudeThruster"]
+position = Vector2(-23.476181, -20.54553)
+rotation = 2.3275065
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="LeftJet" type="AnimatedSprite2D" parent="Left AttitudeThruster"]
+position = Vector2(23.04572, -19.70139)
+rotation = 3.9858975
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="Thruster Sound" type="AudioStreamPlayer2D" parent="Left AttitudeThruster"]
+stream = ExtResource("7_on558")
+autoplay = true
+max_distance = 500.0
+
+[node name="LaserGun" type="Sprite2D" parent="."]
+position = Vector2(0, -28)
+texture = ExtResource("2_c6leb")
+script = ExtResource("9_fpo3a")
+laser_scene = ExtResource("10_yybc7")
+metadata/_custom_type_script = "uid://b0exga2ad3try"
+
+[node name="Gun Port" type="Marker2D" parent="LaserGun"]
+position = Vector2(0, -18)
+
+[node name="Fire Laser Sound" type="AudioStreamPlayer2D" parent="LaserGun"]
+stream = ExtResource("10_5mkjs")
+
+[node name="LaserGun2" type="Sprite2D" parent="."]
+position = Vector2(-29, 0)
+texture = ExtResource("2_c6leb")
+script = ExtResource("9_fpo3a")
+laser_scene = ExtResource("10_yybc7")
+metadata/_custom_type_script = "uid://b0exga2ad3try"
+
+[node name="Gun Port" type="Marker2D" parent="LaserGun2"]
+position = Vector2(0, -18)
+
+[node name="Fire Laser Sound" type="AudioStreamPlayer2D" parent="LaserGun2"]
+stream = ExtResource("10_5mkjs")
+
+[node name="MissileLauncher" type="Sprite2D" parent="."]
+position = Vector2(33, 0)
+texture = ExtResource("10_kyfeq")
+flip_v = true
+script = ExtResource("13_yybc7")
+missile_scene = ExtResource("14_w53g3")
+out_of_ammo_texture = ExtResource("15_6pj1p")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="Fire Missile Sound" type="AudioStreamPlayer2D" parent="MissileLauncher"]
+
+[node name="Missile Port" type="Marker2D" parent="MissileLauncher"]
+position = Vector2(0, -17)
+
+[node name="Out Of Ammo Sound" type="AudioStreamPlayer" parent="MissileLauncher"]
+stream = ExtResource("15_e0pgg")
+
+[node name="ShipEngine" type="Sprite2D" parent="."]
+position = Vector2(0, 28)
+texture = ExtResource("4_idpv6")
+script = ExtResource("11_gqopd")
+max_speed = 100.0
+thrust_power = 500.0
+metadata/_custom_type_script = "uid://op2hfvs8qw7b"
+
+[node name="EngineExhaust" type="AnimatedSprite2D" parent="ShipEngine"]
+position = Vector2(0, 42)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_58jvb")
+animation = &"fire"
+autoplay = "fire"
+frame_progress = 0.744574
+
+[node name="Engine Sound" type="AudioStreamPlayer2D" parent="ShipEngine"]
+stream = ExtResource("15_aqrcq")
+volume_db = -7.068
+autoplay = true
+
+[node name="Right Wing" type="Sprite2D" parent="."]
+position = Vector2(27, 0)
+texture = ExtResource("3_dirf7")
+flip_v = true
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="Left Wing" type="Sprite2D" parent="."]
+position = Vector2(-27, 0)
+texture = ExtResource("3_dirf7")
+flip_h = true
+flip_v = true
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="Cockpit" type="Sprite2D" parent="."]
+rotation = 3.1415927
+texture = ExtResource("7_dirf7")
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("23_lv4bx")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Missile HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxTexture_7b6hw")
+script = ExtResource("25_7b6hw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Missile HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Missile HUD/VBoxContainer"]
+layout_mode = 2
+text = "MISSILES"
+
+[node name="Missile Display" type="GridContainer" parent="HUD/MarginContainer/Missile HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 10
+
+[node name="Add Missile Sound" type="AudioStreamPlayer" parent="HUD/MarginContainer/Missile HUD"]
+stream = ExtResource("26_4cx7u")
+
+[node name="Terminal" type="PanelContainer" parent="HUD/MarginContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("29_6pj1p")
+
+[node name="Message Queue" type="VBoxContainer" parent="HUD/MarginContainer/Terminal"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Shield HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2qgir")
+script = ExtResource("32_jepfe")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/Shield HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Shield HUD/HBoxContainer"]
+layout_mode = 2
+text = "Shields"
+
+[node name="Shield Display" type="HBoxContainer" parent="HUD/MarginContainer/Shield HUD/HBoxContainer"]
+layout_mode = 2
+
+[node name="Shield" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield2" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield3" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield4" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield5" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield6" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield7" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield8" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield9" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield10" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HUD/MarginContainer/Shield HUD"]
+stream = ExtResource("34_pagxt")

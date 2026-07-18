@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://6opoflfpibj0"]
+
+[ext_resource type="Texture2D" uid="uid://dyqp3id6bl2es" path="res://assets/textures/ship_parts/engines/engine3.png" id="1_ykbh4"]
+[ext_resource type="Script" uid="uid://dlhempb1cngrj" path="res://characters/player/ship_parts/attitude_thrusters.gd" id="2_000f1"]
+[ext_resource type="Texture2D" uid="uid://dia7vv11om058" path="res://assets/textures/effects/fire03.png" id="3_0d3q4"]
+[ext_resource type="Texture2D" uid="uid://phjhck6feetj" path="res://assets/textures/effects/fire06.png" id="4_slflc"]
+[ext_resource type="Texture2D" uid="uid://vf67jr6fwx5r" path="res://assets/textures/effects/fire07.png" id="5_uc3es"]
+[ext_resource type="AudioStream" uid="uid://p5xefv4nvymk" path="res://assets/sound/sfx/attitude_thrusters/thrusterFire_000.ogg" id="6_sykt3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_icpky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0d3q4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_slflc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uc3es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_slflc")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 12.0
+}]
+
+[node name="AttitudeThruster" type="Sprite2D"]
+rotation = 3.1415927
+texture = ExtResource("1_ykbh4")
+script = ExtResource("2_000f1")
+metadata/_custom_type_script = "uid://dlhempb1cngrj"
+
+[node name="RightJet" type="AnimatedSprite2D" parent="."]
+position = Vector2(-23.476181, -20.54553)
+rotation = 2.3275065
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="LeftJet" type="AnimatedSprite2D" parent="."]
+position = Vector2(23.04572, -19.70139)
+rotation = 3.9858975
+sprite_frames = SubResource("SpriteFrames_icpky")
+animation = &"fire"
+autoplay = "fire"
+
+[node name="Thruster Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_sykt3")
+volume_db = -12.0
+autoplay = true
+max_distance = 500.0

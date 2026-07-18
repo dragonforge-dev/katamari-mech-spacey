@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://bii56nat5oeli"]
+
+[ext_resource type="FontFile" uid="uid://b2dqgcof6pk4n" path="res://assets/fonts/Kenney Space.ttf" id="1_gjn8i"]
+[ext_resource type="Script" uid="uid://ss6spv44kyiy" path="res://characters/player/hud/terminal/terminal_message.gd" id="1_l07lk"]
+[ext_resource type="Theme" uid="uid://c06l0edomhf5b" path="res://assets/resources/themes/player_ui.theme" id="1_qy87d"]
+[ext_resource type="Material" uid="uid://bbn3mi1s657at" path="res://assets/materials/terminal_message_dissolve.material" id="2_5wsjl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qy87d"]
+font = ExtResource("1_gjn8i")
+font_color = Color(0, 0.9882353, 0, 1)
+shadow_size = 2
+shadow_color = Color(0.07058824, 0.5058824, 0.09019608, 1)
+
+[node name="TerminalMessage" type="HBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+theme = ExtResource("1_qy87d")
+theme_override_constants/separation = 0
+script = ExtResource("1_l07lk")
+
+[node name="MessageLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Test Label"
+label_settings = SubResource("LabelSettings_qy87d")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = ExtResource("2_5wsjl")
+custom_minimum_size = Vector2(27, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Self Destruct Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true

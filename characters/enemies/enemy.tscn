@@ -1,0 +1,210 @@
+[gd_scene load_steps=34 format=3 uid="uid://cf3qmrwfy3vgc"]
+
+[ext_resource type="Script" uid="uid://iwfhw3n81qqg" path="res://characters/enemies/enemy.gd" id="1_008bi"]
+[ext_resource type="Texture2D" uid="uid://rxht3aoymibp" path="res://assets/textures/ship_prefabs/enemyBlue4.png" id="3_tpapd"]
+[ext_resource type="Texture2D" uid="uid://cxvlv83bpdc3y" path="res://assets/textures/ship_prefabs/enemyGreen2.png" id="4_3h6a4"]
+[ext_resource type="Texture2D" uid="uid://i6mmeswsvrqv" path="res://assets/textures/ship_prefabs/enemyRed3.png" id="5_xslqa"]
+[ext_resource type="PackedScene" uid="uid://dl2yrmvhuvfi4" path="res://levels/pickups/pickup.tscn" id="6_r8wml"]
+[ext_resource type="Texture2D" uid="uid://bp081lva2w87i" path="res://assets/textures/ship_prefabs/enemyBlack1.png" id="6_wor85"]
+[ext_resource type="Texture2D" uid="uid://dji7g5q1kxem5" path="res://assets/textures/ui/hud_radar/playerLife1_blue.png" id="6_xslqa"]
+[ext_resource type="AudioStream" uid="uid://0egps1iirjeq" path="res://assets/sound/sfx/explosions/explosionCrunch_003.ogg" id="6_yvkkf"]
+[ext_resource type="Texture2D" uid="uid://bhnmhbby4evji" path="res://assets/textures/particles/star2.png" id="7_r8wml"]
+[ext_resource type="Texture2D" uid="uid://dps7l1bgqfles" path="res://assets/textures/ui/hud_radar/playerLife3_blue.png" id="7_yhmxs"]
+[ext_resource type="Texture2D" uid="uid://c1y56c4t3blf" path="res://assets/textures/ui/hud_radar/playerLife2_green.png" id="8_h2rlq"]
+[ext_resource type="Texture2D" uid="uid://b7snddbhoq4mt" path="res://assets/textures/ui/hud_radar/playerLife1_orange.png" id="9_ft2fp"]
+[ext_resource type="Script" uid="uid://d334fnpg3idpg" path="res://utilities/audio_stream_player_2d_volume.gd" id="12_qgah8"]
+[ext_resource type="PackedScene" uid="uid://d3g0ytby6ree3" path="res://characters/player/ship_parts/ship_engine.tscn" id="14_ucblf"]
+[ext_resource type="PackedScene" uid="uid://6opoflfpibj0" path="res://characters/player/ship_parts/attitude_thruster.tscn" id="17_ed1v4"]
+[ext_resource type="PackedScene" uid="uid://c0r0qdcj2oqar" path="res://characters/player/ship_parts/laser_gun.tscn" id="18_o2nwl"]
+[ext_resource type="PackedScene" uid="uid://bq23dp2xatevg" path="res://characters/player/ship_parts/missile_launcher.tscn" id="19_8mmo8"]
+[ext_resource type="Texture2D" uid="uid://x8t1ig21s1ok" path="res://assets/textures/ship_parts/engines/spaceParts_082.png" id="19_brphm"]
+[ext_resource type="Script" uid="uid://c85btnguaqtbn" path="res://characters/player/ship_parts/inertial_dampeners.gd" id="20_mw0rn"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_ostgh"]
+
+[sub_resource type="Gradient" id="Gradient_tpapd"]
+colors = PackedColorArray(1, 1, 0.30980393, 1, 1, 0.13333334, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_er5vc"]
+gradient = SubResource("Gradient_tpapd")
+
+[sub_resource type="Gradient" id="Gradient_3h6a4"]
+colors = PackedColorArray(1, 1, 0.30980393, 1, 1, 0.20392157, 0.15294118, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e62k7"]
+gradient = SubResource("Gradient_3h6a4")
+
+[sub_resource type="Curve" id="Curve_xslqa"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_d58ma"]
+curve = SubResource("Curve_xslqa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yhmxs"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 30.0
+initial_velocity_max = 120.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+radial_velocity_min = 4.9999776
+radial_velocity_max = 14.999977
+gravity = Vector3(0, 0, 0)
+damping_min = 30.000002
+damping_max = 30.000002
+scale_min = 0.5
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_d58ma")
+color_ramp = SubResource("GradientTexture1D_e62k7")
+color_initial_ramp = SubResource("GradientTexture1D_er5vc")
+alpha_curve = SubResource("CurveTexture_ostgh")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xslqa"]
+radius = 500.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ed1v4"]
+size = Vector2(20, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dchou"]
+size = Vector2(500, 1000)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_dchou"]
+points = PackedVector2Array(0, 0, -500, -500, 500, -500)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h0lt7"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qgah8"]
+radius = 100.0
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 9
+script = ExtResource("1_008bi")
+textures = Array[Texture2D]([ExtResource("6_wor85"), ExtResource("3_tpapd"), ExtResource("4_3h6a4"), ExtResource("5_xslqa")])
+radar_icons = Array[Texture2D]([ExtResource("6_xslqa"), ExtResource("7_yhmxs"), ExtResource("8_h2rlq"), ExtResource("9_ft2fp")])
+debris = ExtResource("6_r8wml")
+min_debris = 1
+max_debris = 2
+
+[node name="Explosion Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_yvkkf")
+script = ExtResource("12_qgah8")
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(0, -13)
+emitting = false
+amount = 120
+texture = ExtResource("7_r8wml")
+lifetime = 3.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_yhmxs")
+
+[node name="Radar" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Radar"]
+shape = SubResource("CircleShape2D_xslqa")
+debug_color = Color(0.81300616, 0.00207097, 0.9819177, 0.41960785)
+
+[node name="TargetLock" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(0, -150)
+shape = SubResource("RectangleShape2D_ed1v4")
+target_position = Vector2(0, 0)
+max_results = 1
+collision_mask = 2
+
+[node name="Right" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(260, 0)
+shape = SubResource("RectangleShape2D_dchou")
+target_position = Vector2(0, 0)
+max_results = 1
+collision_mask = 2
+
+[node name="RightBuoy" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(260, 0)
+shape = SubResource("RectangleShape2D_dchou")
+target_position = Vector2(0, 0)
+max_results = 1
+collision_mask = 32
+
+[node name="Left" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(-260, 0)
+shape = SubResource("RectangleShape2D_dchou")
+target_position = Vector2(0, 0)
+max_results = 1
+collision_mask = 2
+
+[node name="LeftBuoy" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(-260, 0)
+shape = SubResource("RectangleShape2D_dchou")
+target_position = Vector2(0, 0)
+max_results = 1
+collision_mask = 32
+
+[node name="Front Detector" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Front Detector"]
+shape = SubResource("ConvexPolygonShape2D_dchou")
+debug_color = Color(0.6920985, 0.28646544, 1, 0.41960785)
+
+[node name="BuoyDetector" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuoyDetector"]
+shape = SubResource("CircleShape2D_h0lt7")
+debug_color = Color(0.63031197, 0.5300068, 3.85046e-07, 0.41960785)
+
+[node name="AvoidanceShapeCast" type="ShapeCast2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_qgah8")
+target_position = Vector2(0, 0)
+collision_mask = 12
+
+[node name="Placeholder" type="Sprite2D" parent="."]
+texture = ExtResource("5_xslqa")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="ShipEngine" parent="." instance=ExtResource("14_ucblf")]
+
+[node name="InertialDampener" type="Sprite2D" parent="."]
+texture = ExtResource("19_brphm")
+script = ExtResource("20_mw0rn")
+metadata/_custom_type_script = "uid://c85btnguaqtbn"
+
+[node name="AttitudeThruster" parent="." instance=ExtResource("17_ed1v4")]
+position = Vector2(38, 24.5)
+rotation = 2.045139
+rotation_sensitivity = 1.2
+
+[node name="AttitudeThruster2" parent="." instance=ExtResource("17_ed1v4")]
+position = Vector2(-38, 23.5)
+rotation = -2.0455258
+rotation_sensitivity = 1.25
+
+[node name="LaserGun" parent="." instance=ExtResource("18_o2nwl")]
+position = Vector2(0, -28)
+
+[node name="MissileLauncher" parent="." instance=ExtResource("19_8mmo8")]
+position = Vector2(33, 0)
+
+[node name="AvoidanceTimer" type="Timer" parent="."]
+autostart = true

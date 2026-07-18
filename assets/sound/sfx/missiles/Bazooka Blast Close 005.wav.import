@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dmq10vyilfkrm"
+path="res://.godot/imported/Bazooka Blast Close 005.wav-a9aa2eb6e5983b36612f7cf37e0762f6.sample"
+
+[deps]
+
+source_file="res://assets/sound/sfx/missiles/Bazooka Blast Close 005.wav"
+dest_files=["res://.godot/imported/Bazooka Blast Close 005.wav-a9aa2eb6e5983b36612f7cf37e0762f6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

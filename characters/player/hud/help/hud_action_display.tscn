@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvawg7yl0a33o"]
+
+[ext_resource type="Script" uid="uid://dyvsvdwop2gv6" path="res://characters/player/hud/help/hud_action_display.gd" id="1_waf27"]
+[ext_resource type="Texture2D" uid="uid://pk6u7je37xyu" path="res://addons/dragonforge_controller/assets/controller_buttons/xbox/xbox_button_color_b.svg" id="2_esbxo"]
+
+[node name="HBoxContainer" type="HBoxContainer"]
+theme_override_constants/separation = 0
+alignment = 2
+script = ExtResource("1_waf27")
+
+[node name="Action Label" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jump"
+
+[node name="Action Texture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("2_esbxo")
+expand_mode = 1
+stretch_mode = 5

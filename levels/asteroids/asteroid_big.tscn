@@ -1,0 +1,49 @@
+[gd_scene load_steps=15 format=3 uid="uid://dg08wxhu0chbi"]
+
+[ext_resource type="Script" uid="uid://b65mbpwa8kl3x" path="res://levels/asteroids/asteroid.gd" id="1_fp8xe"]
+[ext_resource type="AudioStream" uid="uid://cl6r257poeyph" path="res://assets/sound/sfx/explosions/explosionCrunch_002.ogg" id="2_hl857"]
+[ext_resource type="Texture2D" uid="uid://p1f5thc4uuwi" path="res://assets/textures/asteroids/meteorBrown_big1.png" id="2_lyeux"]
+[ext_resource type="Texture2D" uid="uid://ba742xfhtko5y" path="res://assets/textures/asteroids/meteorBrown_big2.png" id="3_0f5hh"]
+[ext_resource type="Texture2D" uid="uid://b7b6bi7eeksbs" path="res://assets/textures/asteroids/meteorBrown_tiny1.png" id="3_lyeux"]
+[ext_resource type="Texture2D" uid="uid://bj17fiyg18xpe" path="res://assets/textures/asteroids/meteorBrown_tiny2.png" id="4_2ixl4"]
+[ext_resource type="Texture2D" uid="uid://dkn857vrgemov" path="res://assets/textures/asteroids/meteorBrown_big3.png" id="4_3w5yg"]
+[ext_resource type="Texture2D" uid="uid://bgeqr0pltj45j" path="res://assets/textures/asteroids/meteorBrown_big4.png" id="5_pceu3"]
+[ext_resource type="Texture2D" uid="uid://d2r75qhln1p5q" path="res://assets/textures/asteroids/meteorBrown_small1.png" id="6_42pu5"]
+[ext_resource type="PackedScene" uid="uid://cat2d42qxe7qo" path="res://levels/asteroids/asteroid_medium.tscn" id="6_kkit1"]
+[ext_resource type="Texture2D" uid="uid://bvp6h4r2myk3h" path="res://assets/textures/asteroids/meteorBrown_small2.png" id="7_j74ay"]
+[ext_resource type="Material" uid="uid://wml0qhoqvyci" path="res://assets/materials/asteroids/asteroid_big.material" id="9_n8cvi"]
+[ext_resource type="Script" uid="uid://d334fnpg3idpg" path="res://utilities/audio_stream_player_2d_volume.gd" id="10_j74ay"]
+[ext_resource type="Material" uid="uid://brlwlicu4ta0y" path="res://assets/materials/asteroids/asteroid_big_2.material" id="11_gb66p"]
+
+[node name="Big Asteroid" type="RigidBody2D"]
+collision_layer = 5
+collision_mask = 2
+gravity_scale = 0.0
+script = ExtResource("1_fp8xe")
+textures = Array[Texture2D]([ExtResource("2_lyeux"), ExtResource("3_0f5hh"), ExtResource("4_3w5yg"), ExtResource("5_pceu3")])
+radar_icons = Array[Texture2D]([ExtResource("6_42pu5"), ExtResource("7_j74ay")])
+debris = ExtResource("6_kkit1")
+
+[node name="Explosion Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_hl857")
+script = ExtResource("10_j74ay")
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 40
+texture = ExtResource("3_lyeux")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("9_n8cvi")
+
+[node name="Explosion2" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 40
+texture = ExtResource("4_2ixl4")
+lifetime = 4.0
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("11_gb66p")

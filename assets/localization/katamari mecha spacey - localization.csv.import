@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://di1dv6ph7ehru"
+
+[deps]
+
+files=["res://assets/localization/katamari mecha spacey - localization.en_US.translation", "res://assets/localization/katamari mecha spacey - localization.bn.translation", "res://assets/localization/katamari mecha spacey - localization.fr.translation", "res://assets/localization/katamari mecha spacey - localization.es.translation", "res://assets/localization/katamari mecha spacey - localization.de.translation", "res://assets/localization/katamari mecha spacey - localization.ko_KR.translation", "res://assets/localization/katamari mecha spacey - localization.ja_JP.translation", "res://assets/localization/katamari mecha spacey - localization.zh_CN.translation", "res://assets/localization/katamari mecha spacey - localization.fil_PH.translation", "res://assets/localization/katamari mecha spacey - localization.it.translation"]
+
+source_file="res://assets/localization/katamari mecha spacey - localization.csv"
+dest_files=["res://assets/localization/katamari mecha spacey - localization.en_US.translation", "res://assets/localization/katamari mecha spacey - localization.bn.translation", "res://assets/localization/katamari mecha spacey - localization.fr.translation", "res://assets/localization/katamari mecha spacey - localization.es.translation", "res://assets/localization/katamari mecha spacey - localization.de.translation", "res://assets/localization/katamari mecha spacey - localization.ko_KR.translation", "res://assets/localization/katamari mecha spacey - localization.ja_JP.translation", "res://assets/localization/katamari mecha spacey - localization.zh_CN.translation", "res://assets/localization/katamari mecha spacey - localization.fil_PH.translation", "res://assets/localization/katamari mecha spacey - localization.it.translation"]
+
+[params]
+
+compress=true
+delimiter=0

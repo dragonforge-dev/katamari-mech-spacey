@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://bya75wl48lav3"]
+
+[ext_resource type="Texture2D" uid="uid://bo81xj11hytpf" path="res://assets/textures/ui/glassPanel_corners.png" id="1_rxvh7"]
+
+[resource]
+texture = ExtResource("1_rxvh7")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0

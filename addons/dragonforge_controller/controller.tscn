@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://3ltyjrnxgjpo"]
+
+[ext_resource type="Script" uid="uid://casbfj55cmjsq" path="res://addons/dragonforge_controller/controller.gd" id="1_36o3i"]
+
+[node name="Controller" type="Node"]
+script = ExtResource("1_36o3i")
+customizable_input_actions = Dictionary[String, String]({
+"back_button": "BACK_BUTTON",
+"fire": "FIRE",
+"fire_missile": "FIRE_MISSILE",
+"help": "HELP",
+"mouse_wheel_zoom_in": "ZOOM_IN",
+"mouse_wheel_zoom_out": "ZOOM_OUT",
+"pause": "PAUSE",
+"rotate_left": "ROTATE_LEFT",
+"rotate_right": "ROTATE_RIGHT",
+"skip": "SKIP_BUTTON",
+"thrust": "THRUST",
+"zoom_in": "ZOOM_IN",
+"zoom_out": "ZOOM_OUT",
+"zoom_radar_in": "ZOOM_RADAR_IN",
+"zoom_radar_out": "ZOOM_RADAR_OUT"
+})

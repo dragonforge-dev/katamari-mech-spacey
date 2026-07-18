@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PowerUp" load_steps=5 format=3 uid="uid://dit5i2xdtlajr"]
+
+[ext_resource type="Texture2D" uid="uid://hap161rxv8g6" path="res://assets/textures/power_ups/powerupRed.png" id="1_38hgp"]
+[ext_resource type="Texture2D" uid="uid://bmcs7bc6cp1q0" path="res://assets/textures/projectiles/missiles/spaceMissiles_015.png" id="2_oi1u5"]
+[ext_resource type="Script" uid="uid://cbw0yg4hvu25y" path="res://assets/resources/power_ups/power_up.gd" id="3_t4tfu"]
+[ext_resource type="Texture2D" uid="uid://bn5sfrul3awkv" path="res://assets/textures/projectiles/missiles/spaceMissiles_015_3.png" id="4_38hgp"]
+
+[resource]
+script = ExtResource("3_t4tfu")
+color = Color(0.6745098, 0.22352941, 0.22352941, 1)
+base_sprite = ExtResource("1_38hgp")
+secondary_sprite = ExtResource("4_38hgp")
+power_up_type = 1
+power = 3
+radar_icon = ExtResource("2_oi1u5")
+metadata/_custom_type_script = "uid://cbw0yg4hvu25y"

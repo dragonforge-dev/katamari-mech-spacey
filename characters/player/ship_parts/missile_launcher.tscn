@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://bq23dp2xatevg"]
+
+[ext_resource type="Texture2D" uid="uid://bq3xd68u0rxs1" path="res://assets/textures/ship_parts/guns/gun00.png" id="1_0hye8"]
+[ext_resource type="Script" uid="uid://b7jym4sm7f332" path="res://characters/player/weapons/missile_launcher.gd" id="2_v3rt4"]
+[ext_resource type="PackedScene" uid="uid://dwga0splhj70t" path="res://characters/player/weapons/missile.tscn" id="3_gq5xt"]
+[ext_resource type="Texture2D" uid="uid://bmcs7bc6cp1q0" path="res://assets/textures/projectiles/missiles/spaceMissiles_015.png" id="4_5wpyn"]
+[ext_resource type="AudioStream" uid="uid://cxjpdhad78hmn" path="res://assets/sound/sfx/missiles/Click Glitch 002.wav" id="6_045na"]
+
+[node name="MissileLauncher" type="Sprite2D"]
+texture = ExtResource("1_0hye8")
+flip_v = true
+script = ExtResource("2_v3rt4")
+missile_scene = ExtResource("3_gq5xt")
+out_of_ammo_texture = ExtResource("4_5wpyn")
+metadata/_custom_type_script = "uid://b7jym4sm7f332"
+
+[node name="Fire Missile Sound" type="AudioStreamPlayer2D" parent="."]
+volume_db = 12.0
+
+[node name="Missile Port" type="Marker2D" parent="."]
+position = Vector2(0, -17)
+
+[node name="Out Of Ammo Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_045na")
+volume_db = 6.0

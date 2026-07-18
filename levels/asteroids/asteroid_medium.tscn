@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3 uid="uid://cat2d42qxe7qo"]
+
+[ext_resource type="Script" uid="uid://b65mbpwa8kl3x" path="res://levels/asteroids/asteroid.gd" id="1_2sdmo"]
+[ext_resource type="Texture2D" uid="uid://biw73io1brhbf" path="res://assets/textures/asteroids/meteorBrown_med1.png" id="2_hlgr2"]
+[ext_resource type="Texture2D" uid="uid://bpknvia1hcfc" path="res://assets/textures/asteroids/meteorBrown_med3.png" id="3_wqvh3"]
+[ext_resource type="PackedScene" uid="uid://dl2yrmvhuvfi4" path="res://levels/pickups/pickup.tscn" id="4_wqvh3"]
+[ext_resource type="Texture2D" uid="uid://bj17fiyg18xpe" path="res://assets/textures/asteroids/meteorBrown_tiny2.png" id="5_kwx3p"]
+[ext_resource type="AudioStream" uid="uid://cl6r257poeyph" path="res://assets/sound/sfx/explosions/explosionCrunch_002.ogg" id="6_8soev"]
+[ext_resource type="Material" uid="uid://hqml88uwp5re" path="res://assets/materials/asteroids/asteroid_medium.material" id="7_2sdmo"]
+[ext_resource type="Texture2D" uid="uid://b7b6bi7eeksbs" path="res://assets/textures/asteroids/meteorBrown_tiny1.png" id="7_s1mrw"]
+[ext_resource type="Material" uid="uid://sp4adin7r8nh" path="res://assets/materials/asteroids/asteroid_medium_2.material" id="8_kwx3p"]
+[ext_resource type="Script" uid="uid://d334fnpg3idpg" path="res://utilities/audio_stream_player_2d_volume.gd" id="8_tv2mi"]
+
+[node name="Medium Asteroid" type="RigidBody2D"]
+collision_layer = 5
+collision_mask = 2
+gravity_scale = 0.0
+script = ExtResource("1_2sdmo")
+health = 20.0
+textures = Array[Texture2D]([ExtResource("2_hlgr2"), ExtResource("3_wqvh3")])
+radar_icons = Array[Texture2D]([ExtResource("7_s1mrw"), ExtResource("5_kwx3p")])
+debris = ExtResource("4_wqvh3")
+min_debris = 1
+max_debris = 1
+
+[node name="Explosion Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_8soev")
+script = ExtResource("8_tv2mi")
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 20
+texture = ExtResource("7_s1mrw")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("7_2sdmo")
+
+[node name="Explosion2" type="GPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 20
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("8_kwx3p")

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddjaiu142u5y1"]
+
+[ext_resource type="Script" uid="uid://le0mos7nwpfx" path="res://characters/player/ship_parts/trash.gd" id="1_aycmh"]
+[ext_resource type="AudioStream" uid="uid://c7jea3jvody5c" path="res://assets/sound/sfx/trash/dock_05.wav" id="2_40peq"]
+
+[node name="Trash" type="Area2D"]
+collision_layer = 64
+collision_mask = 66
+script = ExtResource("1_aycmh")
+
+[node name="Collision Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_40peq")
+volume_db = 6.0

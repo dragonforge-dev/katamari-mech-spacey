@@ -1,0 +1,15 @@
+[gd_scene load_steps=8 format=3 uid="uid://ya5joap453ji"]
+
+[ext_resource type="Script" uid="uid://bb1447ukusqve" path="res://game_template_files/game.gd" id="1_lm4fu"]
+[ext_resource type="Material" uid="uid://wml0qhoqvyci" path="res://assets/materials/asteroids/asteroid_big.material" id="2_4u8j4"]
+[ext_resource type="PackedScene" uid="uid://doapw6i6m81ki" path="res://characters/player/player.tscn" id="2_30hxr"]
+[ext_resource type="Material" uid="uid://brlwlicu4ta0y" path="res://assets/materials/asteroids/asteroid_big_2.material" id="3_fd3tu"]
+[ext_resource type="Material" uid="uid://hqml88uwp5re" path="res://assets/materials/asteroids/asteroid_medium.material" id="4_c0ion"]
+[ext_resource type="Material" uid="uid://sp4adin7r8nh" path="res://assets/materials/asteroids/asteroid_medium_2.material" id="5_xykd4"]
+[ext_resource type="Material" uid="uid://dcvhgsrbxnmya" path="res://assets/materials/pickups/pickup.material" id="6_v31we"]
+
+[node name="Game" type="Node" groups=["Persist"]]
+script = ExtResource("1_lm4fu")
+materials_to_compile = Array[Material]([ExtResource("2_4u8j4"), ExtResource("3_fd3tu"), ExtResource("4_c0ion"), ExtResource("5_xykd4"), ExtResource("6_v31we")])
+starting_level = "uid://b4sbpprxfgeiw"
+player_scene = ExtResource("2_30hxr")

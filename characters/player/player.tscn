@@ -1,0 +1,676 @@
+[gd_scene load_steps=75 format=3 uid="uid://doapw6i6m81ki"]
+
+[ext_resource type="Script" uid="uid://bxmpa8rb2p8sn" path="res://characters/player/player.gd" id="1_c6leb"]
+[ext_resource type="AudioStream" uid="uid://b3bsks1kmss8g" path="res://assets/sound/dialogue/engineer/character_selection/character_selection_1_1.wav" id="2_di0ei"]
+[ext_resource type="Script" uid="uid://dsly5ety6golv" path="res://addons/dragonforge_camera_2d/camera_2d_zoom.gd" id="2_iopkm"]
+[ext_resource type="AudioStream" uid="uid://cgwntoy5cbh5d" path="res://assets/sound/dialogue/engineer/character_selection/character_selection_2_1.wav" id="3_apqh1"]
+[ext_resource type="Script" uid="uid://17e3pstyr65d" path="res://addons/dragonforge_camera_2d/camera_2d_shake.gd" id="3_pagxt"]
+[ext_resource type="Script" uid="uid://bbw0ltx7q81c5" path="res://characters/player/ship_parts/collision_sprite_2d.gd" id="4_dirf7"]
+[ext_resource type="AudioStream" uid="uid://gx3re703fuma" path="res://assets/sound/dialogue/engineer/character_selection/character_selection_3_1.wav" id="4_f0ap2"]
+[ext_resource type="Script" uid="uid://c6isp3swx5c53" path="res://addons/dragonforge_camera_2d/camera_2d_limit.gd" id="5_xvmlt"]
+[ext_resource type="PackedScene" uid="uid://6opoflfpibj0" path="res://characters/player/ship_parts/attitude_thruster.tscn" id="10_f0ap2"]
+[ext_resource type="PackedScene" uid="uid://c0r0qdcj2oqar" path="res://characters/player/ship_parts/laser_gun.tscn" id="11_bdpt7"]
+[ext_resource type="PackedScene" uid="uid://bq23dp2xatevg" path="res://characters/player/ship_parts/missile_launcher.tscn" id="12_4hjhg"]
+[ext_resource type="Theme" uid="uid://c06l0edomhf5b" path="res://assets/resources/themes/player_ui.theme" id="23_lv4bx"]
+[ext_resource type="Texture2D" uid="uid://qgonxoy42i5" path="res://assets/textures/ui/glassPanel_cornerTR.png" id="24_jgd8i"]
+[ext_resource type="Script" uid="uid://civ77hyno365r" path="res://characters/player/hud/missiles/missile_hud.gd" id="25_7b6hw"]
+[ext_resource type="AudioStream" uid="uid://dbqdxpjhgg0ey" path="res://assets/sound/sfx/missiles/Ship Interactions 002.wav" id="26_4cx7u"]
+[ext_resource type="Script" uid="uid://cng4mnexmj7sp" path="res://utilities/audio_stream_player_volume.gd" id="26_4pmip"]
+[ext_resource type="PackedScene" uid="uid://d3g0ytby6ree3" path="res://characters/player/ship_parts/ship_engine.tscn" id="27_hfasb"]
+[ext_resource type="Script" uid="uid://hea0mgexvw0l" path="res://characters/player/hud/terminal/terminal.gd" id="29_6pj1p"]
+[ext_resource type="Texture2D" uid="uid://ce6ktpvlc1p0q" path="res://assets/textures/ship_parts/wings/red/wingRed_2.png" id="30_6ew83"]
+[ext_resource type="Texture2D" uid="uid://bxvrc4q5ki05x" path="res://assets/textures/ui/glassPanel_cornerBR.png" id="31_8v65i"]
+[ext_resource type="Texture2D" uid="uid://cgpa570q57w5" path="res://assets/textures/ship_parts/cockpits/red/cockpitRed_0.png" id="32_iy54p"]
+[ext_resource type="Script" uid="uid://dmqodd3ieejmc" path="res://characters/player/hud/shields/shield_hud.gd" id="32_jepfe"]
+[ext_resource type="Texture2D" uid="uid://x8t1ig21s1ok" path="res://assets/textures/ship_parts/engines/spaceParts_082.png" id="33_7owf2"]
+[ext_resource type="Texture2D" uid="uid://d0u3ff5f86h2m" path="res://assets/textures/ui/hud/square_shadow.png" id="33_iopkm"]
+[ext_resource type="Script" uid="uid://c85btnguaqtbn" path="res://characters/player/ship_parts/inertial_dampeners.gd" id="34_7owf2"]
+[ext_resource type="AudioStream" uid="uid://850v0au0gas1" path="res://assets/sound/sfx/shields/sci_fi_shield_recharge_01.wav" id="34_xvmlt"]
+[ext_resource type="AudioStream" uid="uid://cwle8358mtkb2" path="res://assets/sound/sfx/shields/sci_fi_shield_recharge_02.wav" id="35_6d2wq"]
+[ext_resource type="Script" uid="uid://dfe60cdisx67r" path="res://characters/player/hud/settings_hidden/hud_settings.gd" id="37_pagxt"]
+[ext_resource type="Script" uid="uid://cfjpw8jopgsc0" path="res://characters/player/radar.gd" id="38_2qgir"]
+[ext_resource type="Script" uid="uid://bft1o6fmxxau7" path="res://characters/player/hud/radar/radar_display.gd" id="38_o3aog"]
+[ext_resource type="Script" uid="uid://dl1m8h0x0kteh" path="res://characters/player/hud/radar/radar_display_player.gd" id="39_5rrwf"]
+[ext_resource type="Texture2D" uid="uid://dstj544i4oqd7" path="res://assets/textures/ui/glassPanel_cornerBL.png" id="41_cosaq"]
+[ext_resource type="Script" uid="uid://b1qmo7rqad78o" path="res://characters/player/hud/silding_panel.gd" id="41_qi0sd"]
+[ext_resource type="Texture2D" uid="uid://pk6u7je37xyu" path="res://addons/dragonforge_controller/assets/controller_buttons/xbox/xbox_button_color_b.svg" id="42_dwr0q"]
+[ext_resource type="Script" uid="uid://cna8fnne8ijgd" path="res://characters/player/hud/silding_panel_tab.gd" id="45_jysfx"]
+[ext_resource type="Script" uid="uid://dl3arnfsn4bjr" path="res://characters/player/hud/help/control_list.gd" id="45_qi0sd"]
+[ext_resource type="Script" uid="uid://xulue1jru4o2" path="res://game_template_files/buttons/new_level.gd" id="46_kr20l"]
+[ext_resource type="Script" uid="uid://bcdtyuw8s3723" path="res://characters/player/hud/credits_label.gd" id="46_xvmlt"]
+[ext_resource type="StyleBox" uid="uid://ywq2d4oeeks8" path="res://assets/resources/style_boxes/comm_monitor.stylebox" id="47_4hjhg"]
+[ext_resource type="Script" uid="uid://bnw0uabblml3x" path="res://game_template_files/buttons/new_character.gd" id="47_bdpt7"]
+[ext_resource type="Script" uid="uid://dedp2amfrrrhn" path="res://characters/player/hud/debug_hud.gd" id="48_d7nuc"]
+[ext_resource type="Script" uid="uid://di7abuslwpywt" path="res://characters/player/hud/help/action_texture.gd" id="48_ro1nf"]
+[ext_resource type="Texture2D" uid="uid://gkho1do4n8gt" path="res://assets/textures/ui/achievements/main_frame.png" id="49_f0ap2"]
+[ext_resource type="Texture2D" uid="uid://cg6gun3qkl1qy" path="res://assets/textures/ui/achievements/inner_border_silver.png" id="50_7owf2"]
+[ext_resource type="Script" uid="uid://dsixhvlydtvj5" path="res://characters/player/hud/achievement_hud.gd" id="50_d7nuc"]
+[ext_resource type="Texture2D" uid="uid://4q4y34u4lfp3" path="res://assets/textures/ui/achievements/ornament_2.png" id="51_d7nuc"]
+[ext_resource type="Texture2D" uid="uid://4dfdyanaadfv" path="res://assets/textures/ui/achievements/credits_achievement_10.png" id="52_s04et"]
+[ext_resource type="Script" uid="uid://ck58wqx8ati8d" path="res://characters/player/hud/terminal/comm_hud.gd" id="54_d7nuc"]
+[ext_resource type="Material" uid="uid://go0wb0xgnw10" path="res://assets/materials/static_shader.material" id="56_7owf2"]
+[ext_resource type="Texture2D" uid="uid://cict4mqu2supv" path="res://assets/textures/avatars/robotic/background_1/1.png" id="57_d7nuc"]
+[ext_resource type="AudioStream" uid="uid://xdfpgkkk226r" path="res://assets/sound/sfx/ui/navigation_success.wav" id="59_hfasb"]
+[ext_resource type="AudioStream" uid="uid://0egps1iirjeq" path="res://assets/sound/sfx/explosions/explosionCrunch_003.ogg" id="59_s04et"]
+[ext_resource type="Texture2D" uid="uid://bhnmhbby4evji" path="res://assets/textures/particles/star2.png" id="60_hfasb"]
+[ext_resource type="Shader" uid="uid://cqqygr3rtswp4" path="res://assets/shaders/simple_energy_shield.gdshader" id="61_6ew83"]
+[ext_resource type="Texture2D" uid="uid://1cujbtqcmjky" path="res://assets/textures/shields/shield3.png" id="62_6ew83"]
+[ext_resource type="Script" uid="uid://d334fnpg3idpg" path="res://utilities/audio_stream_player_2d_volume.gd" id="62_wiq46"]
+[ext_resource type="AudioStream" uid="uid://eofh6ouoh5c8" path="res://assets/sound/sfx/shields/Shield Impact A.wav" id="63_ro1nf"]
+[ext_resource type="AudioStream" uid="uid://bhcuwj3l6ocqm" path="res://assets/sound/sfx/shields/Shield Impact C.wav" id="64_wiq46"]
+[ext_resource type="AudioStream" uid="uid://0cmf280pnclg" path="res://assets/sound/sfx/shields/Shield Impact B.wav" id="65_wiq46"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_y0gfy"]
+
+[sub_resource type="Gradient" id="Gradient_6ew83"]
+colors = PackedColorArray(1, 1, 0.30980393, 1, 1, 0.13333334, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qtwyk"]
+gradient = SubResource("Gradient_6ew83")
+
+[sub_resource type="Gradient" id="Gradient_iy54p"]
+colors = PackedColorArray(1, 1, 0.30980393, 1, 1, 0.20392157, 0.15294118, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5t6eu"]
+gradient = SubResource("Gradient_iy54p")
+
+[sub_resource type="Curve" id="Curve_ro1nf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y0t4a"]
+curve = SubResource("Curve_ro1nf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wiq46"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 30.0
+initial_velocity_max = 120.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+radial_velocity_min = 4.9999776
+radial_velocity_max = 14.999977
+gravity = Vector3(0, 0, 0)
+damping_min = 30.000002
+damping_max = 30.000002
+scale_min = 0.5
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_y0t4a")
+color_ramp = SubResource("GradientTexture1D_5t6eu")
+color_initial_ramp = SubResource("GradientTexture1D_qtwyk")
+alpha_curve = SubResource("CurveTexture_y0gfy")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_apqh1"]
+radius = 2000.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ro1nf"]
+shader = ExtResource("61_6ew83")
+shader_parameter/color = Color(0.45882353, 1, 1, 1)
+shader_parameter/outer_radius = 0.490000023275
+shader_parameter/outer_feather = 0.0130000006175
+shader_parameter/inner_radius = 0.490000023275
+shader_parameter/inner_feather = 0.1390000066025
+shader_parameter/fade_speed = 1.0
+shader_parameter/fade_amount = 0.01
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2qgir"]
+texture = ExtResource("31_8v65i")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bakn2"]
+texture = ExtResource("41_cosaq")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7b6hw"]
+texture = ExtResource("24_jgd8i")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hfasb"]
+texture = ExtResource("49_f0ap2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4pmip"]
+streams_count = 2
+stream_0/stream = ExtResource("63_ro1nf")
+stream_1/stream = ExtResource("64_wiq46")
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 3
+script = ExtResource("1_c6leb")
+starting_shields = 50.0
+temp_spawn_dialogue = Array[AudioStream]([ExtResource("2_di0ei"), ExtResource("3_apqh1"), ExtResource("4_f0ap2")])
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(0, -13)
+emitting = false
+amount = 120
+texture = ExtResource("60_hfasb")
+lifetime = 5.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_wiq46")
+
+[node name="Radar" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 159
+script = ExtResource("38_2qgir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Radar"]
+shape = SubResource("CircleShape2D_apqh1")
+debug_color = Color(0, 0.6431373, 0.34117648, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Camera2DZoom" type="Node" parent="Camera2D"]
+script = ExtResource("2_iopkm")
+zoom_out_max = 0.25
+metadata/_custom_type_script = "uid://dsly5ety6golv"
+
+[node name="Camera2DShake" type="Node" parent="Camera2D"]
+script = ExtResource("3_pagxt")
+metadata/_custom_type_script = "uid://17e3pstyr65d"
+
+[node name="Camera2DLimit" type="Node" parent="Camera2D"]
+script = ExtResource("5_xvmlt")
+rect = Rect2i(-4000, -4000, 8000, 8000)
+metadata/_custom_type_script = "uid://c6isp3swx5c53"
+
+[node name="AttitudeThruster" parent="." instance=ExtResource("10_f0ap2")]
+position = Vector2(0, 37)
+
+[node name="LaserGun" parent="." instance=ExtResource("11_bdpt7")]
+position = Vector2(24, -38)
+
+[node name="LaserGun2" parent="." instance=ExtResource("11_bdpt7")]
+position = Vector2(-24, -38)
+
+[node name="MissileLauncher" parent="." instance=ExtResource("12_4hjhg")]
+position = Vector2(0, -27)
+
+[node name="ShipEngine" parent="." instance=ExtResource("27_hfasb")]
+position = Vector2(0, 37)
+
+[node name="InertialDampener" type="Sprite2D" parent="."]
+texture = ExtResource("33_7owf2")
+script = ExtResource("34_7owf2")
+metadata/_custom_type_script = "uid://c85btnguaqtbn"
+
+[node name="LeftWing" type="Sprite2D" parent="."]
+position = Vector2(-35, -12)
+rotation = 3.1415927
+texture = ExtResource("30_6ew83")
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="RightWing" type="Sprite2D" parent="."]
+position = Vector2(35, -12)
+rotation = 3.1415927
+texture = ExtResource("30_6ew83")
+flip_h = true
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="Cockpit" type="Sprite2D" parent="."]
+rotation = -3.1415925
+texture = ExtResource("32_iy54p")
+script = ExtResource("4_dirf7")
+metadata/_custom_type_script = "uid://bbw0ltx7q81c5"
+
+[node name="Shield Visual Effect" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_ro1nf")
+texture = ExtResource("62_6ew83")
+
+[node name="Trash Collector" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("23_lv4bx")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Shield HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2qgir")
+script = ExtResource("32_jepfe")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/Shield HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Shield HUD/HBoxContainer"]
+layout_mode = 2
+text = "Shields"
+
+[node name="Shield Display" type="HBoxContainer" parent="HUD/MarginContainer/Shield HUD/HBoxContainer"]
+layout_mode = 2
+
+[node name="Shield" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield2" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield3" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield4" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield5" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield6" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield7" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield8" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield9" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield10" type="TextureRect" parent="HUD/MarginContainer/Shield HUD/HBoxContainer/Shield Display"]
+layout_mode = 2
+texture = ExtResource("33_iopkm")
+
+[node name="Shield Charge Sound" type="AudioStreamPlayer" parent="HUD/MarginContainer/Shield HUD"]
+stream = ExtResource("34_xvmlt")
+volume_db = -7.0
+pitch_scale = 1.2
+script = ExtResource("26_4pmip")
+
+[node name="Shield Overcharge Sound" type="AudioStreamPlayer" parent="HUD/MarginContainer/Shield HUD"]
+stream = ExtResource("35_6d2wq")
+volume_db = -7.0
+pitch_scale = 1.2
+script = ExtResource("26_4pmip")
+
+[node name="Fourth Wall HUD" type="VBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Help HUD" type="VBoxContainer" parent="HUD/MarginContainer/Fourth Wall HUD"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Controls Display HUD" type="PanelContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bakn2")
+script = ExtResource("41_qi0sd")
+action_name = "help"
+
+[node name="Control List" type="VBoxContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD/Controls Display HUD"]
+layout_mode = 2
+script = ExtResource("45_qi0sd")
+
+[node name="Help Tab" type="PanelContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bakn2")
+script = ExtResource("45_jysfx")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD/Help Tab"]
+layout_mode = 2
+
+[node name="Action Label" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD/Help Tab/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CONTROLS"
+
+[node name="Action Texture" type="TextureRect" parent="HUD/MarginContainer/Fourth Wall HUD/Help HUD/Help Tab/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("42_dwr0q")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("48_ro1nf")
+
+[node name="Settings HUD" type="PanelContainer" parent="HUD/MarginContainer/Fourth Wall HUD"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+script = ExtResource("37_pagxt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Settings HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Settings HUD/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Starfield"
+horizontal_alignment = 1
+
+[node name="Panning" type="CheckButton" parent="HUD/MarginContainer/Fourth Wall HUD/Settings HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Panning"
+alignment = 2
+
+[node name="Acceleration" type="CheckButton" parent="HUD/MarginContainer/Fourth Wall HUD/Settings HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Acceleration"
+
+[node name="Debug HUD" type="PanelContainer" parent="HUD/MarginContainer/Fourth Wall HUD"]
+visible = false
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+script = ExtResource("48_d7nuc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD"]
+layout_mode = 2
+
+[node name="player_shields" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_radar" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_target_lock" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_distance" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_attiturde_thrusters" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_detected" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="enemy_velocity" type="Label" parent="HUD/MarginContainer/Fourth Wall HUD/Debug HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="Missile HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxTexture_7b6hw")
+script = ExtResource("25_7b6hw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Missile HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Missile HUD/VBoxContainer"]
+layout_mode = 2
+text = "MISSILES"
+
+[node name="Missile Display" type="GridContainer" parent="HUD/MarginContainer/Missile HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 10
+
+[node name="Add Missile Sound" type="AudioStreamPlayer" parent="HUD/MarginContainer/Missile HUD"]
+stream = ExtResource("26_4cx7u")
+script = ExtResource("26_4pmip")
+
+[node name="Radar HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="RadarDisplay" type="Control" parent="HUD/MarginContainer/Radar HUD" node_paths=PackedStringArray("radar")]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+script = ExtResource("38_o3aog")
+radar = NodePath("../../../../Radar")
+
+[node name="RadarDisplayPlayer" type="Control" parent="HUD/MarginContainer/Radar HUD" node_paths=PackedStringArray("radar")]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+script = ExtResource("39_5rrwf")
+radar = NodePath("../../../../Radar")
+
+[node name="Comm HUD" type="VBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("54_d7nuc")
+
+[node name="Comm Array Top" type="HBoxContainer" parent="HUD/MarginContainer/Comm HUD"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Monitor2" type="PanelContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Top"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("47_4hjhg")
+
+[node name="Screen" type="TextureRect" parent="HUD/MarginContainer/Comm HUD/Comm Array Top/Monitor2"]
+material = ExtResource("56_7owf2")
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 2
+texture = ExtResource("57_d7nuc")
+expand_mode = 5
+
+[node name="LeftSpacer" type="Control" parent="HUD/MarginContainer/Comm HUD/Comm Array Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightSpacer" type="Control" parent="HUD/MarginContainer/Comm HUD/Comm Array Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Monitor3" type="PanelContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Top"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("47_4hjhg")
+
+[node name="Screen" type="TextureRect" parent="HUD/MarginContainer/Comm HUD/Comm Array Top/Monitor3"]
+material = ExtResource("56_7owf2")
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 2
+texture = ExtResource("57_d7nuc")
+expand_mode = 5
+
+[node name="Comm Array Bottom" type="HBoxContainer" parent="HUD/MarginContainer/Comm HUD"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Monitor1" type="PanelContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("47_4hjhg")
+
+[node name="Screen" type="TextureRect" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom/Monitor1"]
+material = ExtResource("56_7owf2")
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 2
+texture = ExtResource("57_d7nuc")
+expand_mode = 5
+
+[node name="Terminal HUD" type="PanelContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("29_6pj1p")
+
+[node name="Message Queue" type="VBoxContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom/Terminal HUD"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Monitor4" type="PanelContainer" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("47_4hjhg")
+
+[node name="Screen" type="TextureRect" parent="HUD/MarginContainer/Comm HUD/Comm Array Bottom/Monitor4"]
+material = ExtResource("56_7owf2")
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 2
+texture = ExtResource("57_d7nuc")
+expand_mode = 5
+
+[node name="Respawn HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Respawn HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Respawn HUD/VBoxContainer"]
+layout_mode = 2
+text = "YOU_HAVE_LOST"
+
+[node name="Respawn Button" type="Button" parent="HUD/MarginContainer/Respawn HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "RESPAWN"
+
+[node name="New Level" type="Button" parent="HUD/MarginContainer/Respawn HUD/VBoxContainer"]
+layout_mode = 2
+text = "NEW_LEVEL"
+script = ExtResource("46_kr20l")
+
+[node name="New Character" type="Button" parent="HUD/MarginContainer/Respawn HUD/VBoxContainer"]
+layout_mode = 2
+text = "NEW_CHARACTER"
+script = ExtResource("47_bdpt7")
+
+[node name="Credits HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/Credits HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/Credits HUD/HBoxContainer"]
+layout_mode = 2
+text = "CREDITS"
+
+[node name="CreditsLabel" type="Label" parent="HUD/MarginContainer/Credits HUD/HBoxContainer"]
+layout_mode = 2
+text = ": 0"
+script = ExtResource("46_xvmlt")
+
+[node name="Achievement HUD" type="PanelContainer" parent="HUD/MarginContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_hfasb")
+script = ExtResource("50_d7nuc")
+
+[node name="BorderMargins" type="MarginContainer" parent="HUD/MarginContainer/Achievement HUD"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 39
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 26
+
+[node name="Border" type="TextureRect" parent="HUD/MarginContainer/Achievement HUD/BorderMargins"]
+layout_mode = 2
+texture = ExtResource("50_7owf2")
+expand_mode = 3
+
+[node name="Ornament Margins" type="MarginContainer" parent="HUD/MarginContainer/Achievement HUD"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Ornament" type="TextureRect" parent="HUD/MarginContainer/Achievement HUD/Ornament Margins"]
+layout_mode = 2
+texture = ExtResource("51_d7nuc")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/Achievement HUD"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="HUD/MarginContainer/Achievement HUD/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("52_s04et")
+expand_mode = 5
+
+[node name="Timer" type="Timer" parent="HUD/MarginContainer/Achievement HUD"]
+wait_time = 5.0
+one_shot = true
+
+[node name="Dialogue Player" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = 3.0
+
+[node name="Loud Dialogue Player" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = 9.0
+
+[node name="Explosion Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("59_s04et")
+script = ExtResource("62_wiq46")
+
+[node name="Shield Hit Sound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_4pmip")
+script = ExtResource("62_wiq46")
+
+[node name="Shield Destroyed Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("65_wiq46")
+script = ExtResource("62_wiq46")
+
+[node name="Achievement Sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("59_hfasb")

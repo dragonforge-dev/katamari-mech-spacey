@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c13nehbn1ckpd"
+path="res://.godot/imported/Missile Start 001.wav-8630fd6127534482ee160e9cbb0719cb.sample"
+
+[deps]
+
+source_file="res://assets/sound/sfx/missiles/Missile Start 001.wav"
+dest_files=["res://.godot/imported/Missile Start 001.wav-8630fd6127534482ee160e9cbb0719cb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

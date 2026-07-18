@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0r0qdcj2oqar"]
+
+[ext_resource type="Texture2D" uid="uid://risuwdak0h8y" path="res://assets/textures/ship_parts/guns/gun02.png" id="1_ulfkc"]
+[ext_resource type="Script" uid="uid://b0exga2ad3try" path="res://characters/player/weapons/laser_gun.gd" id="2_b4db8"]
+[ext_resource type="PackedScene" uid="uid://i04oibb7srfk" path="res://characters/player/weapons/laser.tscn" id="3_ev86c"]
+[ext_resource type="AudioStream" uid="uid://6di6mjekni6g" path="res://assets/sound/sfx/lasers/laserSmall_001.ogg" id="4_nvjxo"]
+
+[node name="LaserGun" type="Sprite2D"]
+texture = ExtResource("1_ulfkc")
+script = ExtResource("2_b4db8")
+laser_scene = ExtResource("3_ev86c")
+metadata/_custom_type_script = "uid://b0exga2ad3try"
+
+[node name="Gun Port" type="Marker2D" parent="."]
+position = Vector2(0, -18)
+
+[node name="Fire Laser Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_nvjxo")
+volume_db = 6.0

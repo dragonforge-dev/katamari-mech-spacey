@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dg50kucjcovvg"
+path="res://.godot/imported/Electronic Vol4 Gone Clubbin Main.wav-82c95a303f28ca545b851c5f81da57ef.sample"
+
+[deps]
+
+source_file="res://assets/sound/music/game/character_selection/Electronic Vol4 Gone Clubbin Main.wav"
+dest_files=["res://.godot/imported/Electronic Vol4 Gone Clubbin Main.wav-82c95a303f28ca545b851c5f81da57ef.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=true
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

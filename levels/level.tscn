@@ -1,0 +1,135 @@
+[gd_scene load_steps=27 format=3 uid="uid://b4sbpprxfgeiw"]
+
+[ext_resource type="Texture2D" uid="uid://u1pisghia10" path="res://assets/textures/backgrounds/purple.png" id="1_80vhd"]
+[ext_resource type="Script" uid="uid://mg5efs6oogc7" path="res://levels/level.gd" id="1_safpt"]
+[ext_resource type="Script" uid="uid://b4o4ygvaj344p" path="res://addons/dragonforge_sound/resources/album.gd" id="2_d5x7l"]
+[ext_resource type="Script" uid="uid://crtp3aqhoaixr" path="res://addons/dragonforge_sound/resources/song.gd" id="3_rtcij"]
+[ext_resource type="Resource" uid="uid://cg3b2xk1ut3x4" path="res://assets/sound/music/game/synthwave.tres" id="3_ukwr8"]
+[ext_resource type="Shader" uid="uid://btpykhnia3lgo" path="res://assets/shaders/starfield_scrollable.gdshader" id="5_d5x7l"]
+[ext_resource type="AudioStream" uid="uid://wvuh6yi284be" path="res://assets/sound/music/game/hyperaction_vol2_in_the_storm_main.wav" id="5_pb8y7"]
+[ext_resource type="Script" uid="uid://cv8wnc7m00g02" path="res://levels/starfield.gd" id="5_rtcij"]
+[ext_resource type="Script" uid="uid://yr7n7kfwgbip" path="res://levels/spawner.gd" id="5_ukwr8"]
+[ext_resource type="AudioStream" uid="uid://cfv2is5xwrcbd" path="res://assets/sound/music/game/80s_radiant_infatuation_main.wav" id="6_hy0rb"]
+[ext_resource type="Texture2D" uid="uid://god2sp8oxki5" path="res://assets/textures/space_station/spaceStation_024.png" id="11_ta7ci"]
+[ext_resource type="Texture2D" uid="uid://drawbjjf4j44d" path="res://assets/textures/space_station/spaceStation_020.png" id="12_lh335"]
+[ext_resource type="Texture2D" uid="uid://bd45ilvrlngmq" path="res://assets/textures/space_station/spaceStation_018.png" id="13_u6cys"]
+[ext_resource type="Texture2D" uid="uid://nnoiqlpadtt2" path="res://assets/textures/space_station/spaceStation_021.png" id="14_368ro"]
+[ext_resource type="Texture2D" uid="uid://osevxljt012w" path="res://assets/textures/space_station/spaceStation_025.png" id="15_3ca7f"]
+[ext_resource type="Texture2D" uid="uid://cituph0xdakkt" path="res://assets/textures/space_station/spaceStation_023.png" id="16_kogck"]
+[ext_resource type="AudioStream" uid="uid://b3tfi235bv3jn" path="res://assets/sound/sfx/money/coin_pickup_001.wav" id="17_lh335"]
+[ext_resource type="Script" uid="uid://cokjwwydfm0e5" path="res://levels/station.gd" id="17_u6cys"]
+[ext_resource type="Texture2D" uid="uid://d2eotsodq27de" path="res://assets/textures/space_station/space_station_icon.png" id="18_368ro"]
+
+[sub_resource type="Resource" id="Resource_mxp4k"]
+script = ExtResource("2_d5x7l")
+name = "HyperAction Volume 2"
+artist = "Ovani Sound"
+metadata/_custom_type_script = "uid://b4o4ygvaj344p"
+
+[sub_resource type="Resource" id="Resource_d7v53"]
+script = ExtResource("3_rtcij")
+song = ExtResource("5_pb8y7")
+title = "In The Storm"
+album = SubResource("Resource_mxp4k")
+metadata/_custom_type_script = "uid://crtp3aqhoaixr"
+
+[sub_resource type="Resource" id="Resource_0qmeg"]
+script = ExtResource("2_d5x7l")
+name = "80s Music Pack Vol. 1"
+artist = "Ovani Sound"
+metadata/_custom_type_script = "uid://b4o4ygvaj344p"
+
+[sub_resource type="Resource" id="Resource_ta7ci"]
+script = ExtResource("3_rtcij")
+song = ExtResource("6_hy0rb")
+title = "Radiant Infatuation"
+album = SubResource("Resource_0qmeg")
+metadata/_custom_type_script = "uid://crtp3aqhoaixr"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtcij"]
+shader = ExtResource("5_d5x7l")
+shader_parameter/anim_speed = 0.2000002470000002
+shader_parameter/pan_speed = Vector2(0, 0)
+shader_parameter/star_brightness = 0.010000000475
+shader_parameter/dust = 0.0050000002375
+shader_parameter/dist_fade = 0.150000007125
+shader_parameter/pixelation = 1000.0
+shader_parameter/quantization_levels = 256
+shader_parameter/dust_color = Color(0.51604074, 0.9706658, 2.081985, 1)
+shader_parameter/saturation = 1.0
+shader_parameter/layers = 7.0
+shader_parameter/iterations = 4
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_d5x7l"]
+vertices = PackedVector2Array(3933.0313, -3937.0313, 3961.961, 3917.0469, -3949.0078, 3960.9375, -3963.9766, -3964.961)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-3974, -3975, 3943, -3947, 3972, 3927, -3959, 3971)])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_574oa"]
+radius = 250.0
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("spawn_point")]
+show_behind_parent = true
+z_index = -1
+script = ExtResource("1_safpt")
+level_playlist = Array[ExtResource("3_rtcij")]([ExtResource("3_ukwr8"), SubResource("Resource_d7v53"), SubResource("Resource_ta7ci")])
+spawn_point = NodePath("Marker2D")
+
+[node name="Asteroid Spawner" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-3971, -3972, 3950, -3983, 4015, 3937, -3960, 3959)
+script = ExtResource("5_ukwr8")
+
+[node name="Starfield" type="Parallax2D" parent="."]
+repeat_size = Vector2(256, 256)
+repeat_times = 40
+script = ExtResource("5_rtcij")
+
+[node name="StarfieldTexture" type="Sprite2D" parent="Starfield"]
+material = SubResource("ShaderMaterial_rtcij")
+texture = ExtResource("1_80vhd")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+gizmo_extents = 50.0
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_d5x7l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("11_ta7ci")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(160, -91)
+texture = ExtResource("12_lh335")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(161, 102)
+texture = ExtResource("13_u6cys")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-150, -229)
+texture = ExtResource("14_368ro")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-125, -69)
+texture = ExtResource("15_3ca7f")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-124, -16)
+texture = ExtResource("16_kogck")
+
+[node name="Station" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("17_u6cys")
+radar_icon = ExtResource("18_368ro")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Station"]
+position = Vector2(8, -97)
+shape = SubResource("CircleShape2D_574oa")
+debug_color = Color(9.866804e-07, 0.65044296, 0.11038297, 0.41960785)
+
+[node name="Coin Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_lh335")
+volume_db = -6.0
+max_polyphony = 32
